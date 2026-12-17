@@ -50,11 +50,12 @@ def _extract_json(text: str | None) -> Any:
 class OpenRouterLLM:
     supports_review = True
 
-    def __init__(self, api_key: str, models: list[str], fallback: str = "openrouter/free", *,
+    def __init__(self, api_key: str, models: list[str], fallback: str | None = "openrouter/free", *,
                  store: Store | None = None, client: Any = None, sleep: Callable[[float], None] = time.sleep,
                  max_rate_limit_retries: int = 2, base_delay: float = 2.0, max_delay: float = 30.0,
                  temperature: float = 0.0, timeout: float = 90.0) -> None:
-        self.models = list(dict.fromkeys([*models, fallback]))
+        """`fallback=None` pins the given models exactly (evaluation needs one fixed model)."""
+        self.models = list(dict.fromkeys([*models, *([fallback] if fallback else [])]))
         self.name = self.models[0]
         self.store = store
         self.sleep = sleep

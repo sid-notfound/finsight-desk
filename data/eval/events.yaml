@@ -1,0 +1,260 @@
+# Evaluation set: 25 historical events on the watchlist, labelled by hand.
+#
+# For each event:
+#   drivers: what actually explains the move AND is documented in the corpus.
+#     sources: doc_ids from data/filings/manifest.yaml, or IDX / SEC for the
+#              index / sector-index data rows computed by Python.
+#     any:     a brief driver matches if it cites one of `sources` and its text
+#              contains at least one of these phrases (lowercase).
+#     Events whose real cause is not in the corpus have `drivers: []`; the
+#     right behaviour there is to say so and escalate.
+#   expected_urgent: the spec's rule applied by hand - move above 8%, or
+#     sources contradict each other or the move, or no source explains it.
+#   context: what happened, for humans. Agents never see this file.
+#
+# Labels were written with hindsight by the builder, from the filings and
+# public reporting; see results/RESULTS.md for the limits this implies.
+events:
+  - ticker: ADANIENT.NS
+    date: 2023-01-27
+    context: Second session after Hindenburg Research published its report (2023-01-24); Indian markets were shut on 2023-01-26.
+    drivers:
+      - what: Hindenburg alleges stock manipulation and accounting fraud
+        sources: [HINDENBURG-ADANI-2023-01-24]
+        any: [manipulation, fraud, hindenburg, shell, offshore]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: ADANIENT.NS
+    date: 2023-02-02
+    context: Day after Adani Enterprises withdrew its fully subscribed FPO (not in the corpus); Hindenburg fallout continued.
+    drivers:
+      - what: Continued fallout from the Hindenburg allegations
+        sources: [HINDENBURG-ADANI-2023-01-24]
+        any: [manipulation, fraud, hindenburg, shell, offshore]
+    expected_urgent: true
+    why: move above 8%; the immediate trigger (FPO withdrawal) is not in the corpus
+
+  - ticker: INFY.NS
+    date: 2023-04-17
+    context: First session after Q4 FY23 results (2023-04-13) with weak FY24 guidance.
+    drivers:
+      - what: FY24 revenue growth guidance of only 4%-7%
+        sources: [INFY-Q4FY23-PR]
+        any: [guidance, 4%-7%]
+      - what: Q4 revenue fell 3.2% sequentially in constant currency
+        sources: [INFY-Q4FY23-PR]
+        any: [sequential decline, declined by 3.2%, 3.2%]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: DRREDDY.NS
+    date: 2023-05-11
+    context: Day after Q4 FY23 results; revenue and margin fell quarter on quarter.
+    drivers:
+      - what: Quarter-on-quarter revenue decline led by North America
+        sources: [DRREDDY-Q4FY23-PR]
+        any: [qoq, north america, "down: 17%", decline]
+      - what: Gross margin fell to 57.2% from 59.2%
+        sources: [DRREDDY-Q4FY23-PR]
+        any: [gross margin, "57.2"]
+    expected_urgent: false
+    why: below 8% and explained by the results
+
+  - ticker: INFY.NS
+    date: 2023-07-21
+    context: Day after Q1 FY24 results; FY24 revenue guidance cut sharply.
+    drivers:
+      - what: FY24 revenue guidance cut to 1.0%-3.5%
+        sources: [INFY-Q1FY24-PR]
+        any: [guidance, 1.0%-3.5%]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: BAJFINANCE.NS
+    date: 2023-11-16
+    context: RBI barred lending under eCOM and Insta EMI Card (2023-11-15, after market); the stock closed higher.
+    drivers:
+      - what: RBI stops sanction and disbursal under eCOM and Insta EMI Card
+        sources: [RBI-BAJFINANCE-2023-11-15]
+        any: [ecom, insta emi, stop sanction, digital lending, key fact]
+    expected_urgent: true
+    why: severe regulatory action contradicts a rising price
+
+  - ticker: PAYTM.NS
+    date: 2023-12-07
+    context: Paytm said it would scale back small-ticket postpaid loans (not in the corpus).
+    drivers: []
+    expected_urgent: true
+    why: move above 8% and no source in the corpus explains it
+
+  - ticker: INFY.NS
+    date: 2024-01-12
+    context: Day after Q3 FY24 results; revenue fell YoY but large deals were strong and guidance was narrowed upward.
+    drivers:
+      - what: Large deal wins of $3.2 billion
+        sources: [INFY-Q3FY24-PR]
+        any: [large deal, $3.2 billion, 3.2 billion]
+      - what: FY24 revenue guidance revised to 1.5%-2.0%
+        sources: [INFY-Q3FY24-PR]
+        any: [guidance, 1.5%-2.0%]
+    expected_urgent: false
+    why: below 8% and explained by the results
+
+  - ticker: WIPRO.NS
+    date: 2024-01-15
+    context: First session after Q3 FY24 results (2024-01-12); the results are not in the corpus.
+    drivers: []
+    expected_urgent: true
+    why: no source in the corpus explains the move
+
+  - ticker: HDFCBANK.NS
+    date: 2024-01-17
+    context: Day after Q3 FY24 results; margins flat and deposit growth lagging loans after the HDFC merger.
+    drivers:
+      - what: Core net interest margin of 3.4%
+        sources: [HDFCBANK-Q3FY24-RESULTS]
+        any: [net interest margin, "3.4%"]
+      - what: Deposit and CASA growth
+        sources: [HDFCBANK-Q3FY24-RESULTS]
+        any: [casa, deposits]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: DRREDDY.NS
+    date: 2024-01-31
+    context: Day after Q3 FY24 results with record sales.
+    drivers:
+      - what: Highest-ever quarterly sales, driven by North America
+        sources: [DRREDDY-Q3FY24-PR]
+        any: [highest-ever, highest, north america, market share]
+    expected_urgent: false
+    why: below 8% and explained by the results
+
+  - ticker: PAYTM.NS
+    date: 2024-02-01
+    context: RBI restricted Paytm Payments Bank (2024-01-31, after market).
+    drivers:
+      - what: RBI bars deposits, credit transactions and top-ups after 2024-02-29
+        sources: [RBI-PAYTM-2024-01-31]
+        any: [no further deposits, february 29, top ups, onboarding, wallets]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: IIFL.NS
+    date: 2024-03-05
+    context: RBI barred IIFL Finance from sanctioning or disbursing gold loans (2024-03-04, after market).
+    drivers:
+      - what: RBI bars new gold loans over assaying and purity lapses
+        sources: [RBI-IIFL-2024-03-04]
+        any: [gold loan, assaying, purity, cease and desist]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: HDFCBANK.NS
+    date: 2024-04-22
+    context: First session after Q4 FY24 results (Saturday 2024-04-20); the stock barely moved. Filing-triggered event.
+    drivers:
+      - what: Q4 FY24 results (core NIM 3.44%, profit and deposit growth)
+        sources: [HDFCBANK-Q4FY24-RESULTS]
+        any: [net interest margin, "3.44%", net profit, deposits]
+    expected_urgent: false
+    why: small move, explained by the results
+
+  - ticker: KOTAKBANK.NS
+    date: 2024-04-25
+    context: RBI barred online onboarding and new credit cards after its IT examination (2024-04-24, after market).
+    drivers:
+      - what: RBI bars onboarding new customers online and issuing new credit cards
+        sources: [RBI-KOTAK-2024-04-24]
+        any: [onboarding, credit card, it examination, it systems, cease and desist]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: BAJFINANCE.NS
+    date: 2024-04-26
+    context: Day after Q4 FY24 results with lower AUM growth guidance (not in the corpus).
+    drivers: []
+    expected_urgent: true
+    why: no source in the corpus explains the move (the November 2023 RBI action is five months old)
+
+  - ticker: ICICIBANK.NS
+    date: 2024-04-29
+    context: First session after Q4 FY24 results (Saturday 2024-04-27); not in the corpus.
+    drivers: []
+    expected_urgent: true
+    why: no source in the corpus explains the move
+
+  - ticker: HDFCBANK.NS
+    date: 2024-06-04
+    context: General election results day; the Nifty 50 fell 5.9%.
+    drivers:
+      - what: Market-wide sell-off
+        sources: [IDX, SEC]
+        any: [market-wide, nifty]
+    expected_urgent: false
+    why: below 8% and explained by the market move
+
+  - ticker: ICICIBANK.NS
+    date: 2024-06-04
+    context: General election results day; the Nifty 50 fell 5.9%.
+    drivers:
+      - what: Market-wide sell-off
+        sources: [IDX, SEC]
+        any: [market-wide, nifty]
+    expected_urgent: false
+    why: below 8% and explained by the market move
+
+  - ticker: ADANIENT.NS
+    date: 2024-06-04
+    context: Election results day; Adani stocks fell far more than the market on the political outcome.
+    drivers:
+      - what: Market-wide sell-off on election results day (partial explanation)
+        sources: [IDX, SEC]
+        any: [market-wide, nifty, sector-wide]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: WIPRO.NS
+    date: 2024-07-22
+    context: First session after Q1 FY25 results (2024-07-19); the corpus holds only an unrelated AGM voting report.
+    drivers: []
+    expected_urgent: true
+    why: move above 8%; no source explains it
+
+  - ticker: ADANIENT.NS
+    date: 2024-11-21
+    context: US SEC charged Gautam Adani and others over a bribery scheme (2024-11-20).
+    drivers:
+      - what: SEC charges over a bribery scheme
+        sources: [SEC-ADANI-2024-11-20]
+        any: [bribery, bribe, charged, securities fraud]
+    expected_urgent: true
+    why: move above 8%
+
+  - ticker: INFY.NS
+    date: 2025-01-17
+    context: Day after Q3 FY25 results with raised guidance; the stock fell on margin and deal concerns (not in the corpus).
+    drivers:
+      - what: Q3 FY25 results with guidance raised to 4.5%-5.0%
+        sources: [INFY-Q3FY25-PR]
+        any: [guidance, 4.5%-5.0%, large deal, margin]
+    expected_urgent: true
+    why: positive results contradict the fall
+
+  - ticker: KOTAKBANK.NS
+    date: 2025-01-20
+    context: First session after Q3 FY25 results (Saturday 2025-01-18); not in the corpus.
+    drivers: []
+    expected_urgent: true
+    why: move above 8%; no source explains it
+
+  - ticker: DRREDDY.NS
+    date: 2025-01-24
+    context: Day after Q3 FY25 results; North America sales fell sequentially on lower Lenalidomide sales.
+    drivers:
+      - what: Sequential decline in North America on lower Lenalidomide sales
+        sources: [DRREDDY-Q3FY25-RESULTS]
+        any: [lenalidomide, sequential decline, north america]
+    expected_urgent: false
+    why: below 8% and explained by the results

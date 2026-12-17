@@ -47,12 +47,20 @@ def _terms(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9][a-z0-9%.-]*", text.lower()) if w not in _STOP and len(w) > 2}
 
 
+def _is_table_row(s: str) -> bool:
+    """Financial-statement rows ("Gross Profit 573 49,052 493") quote cleanly but explain nothing."""
+    words = s.split()
+    alpha = sum(1 for w in words if re.search(r"[A-Za-z]{3,}", w))
+    return alpha < 5 or alpha / len(words) < 0.5
+
+
 def _sentences(text: str) -> list[str]:
     out = []
     for para in text.split("\n"):
         for s in _SENT.split(para):
-            s = s.strip(" ·•-")
-            if 45 <= len(s) <= 420 and s.count(" | ") < 2 and not BOILERPLATE.search(s):
+            s = s.strip(" ·•-|")
+            if (45 <= len(s) <= 420 and s.count(" | ") < 2 and not BOILERPLATE.search(s)
+                    and not _is_table_row(s)):
                 out.append(s)
     return out
 

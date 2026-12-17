@@ -1,0 +1,85 @@
+{
+  "offline": {
+    "baseline": {
+      "briefs": 25,
+      "claims_total": 73,
+      "claims_supported": 73,
+      "supported_share": 1.0,
+      "claims_per_brief": 2.92,
+      "number_errors_per_brief": 0.0,
+      "briefs_with_number_errors": 0,
+      "drivers_expected": 23,
+      "drivers_found": 10,
+      "drivers_share": 0.43478260869565216,
+      "events_fully_explained": 9,
+      "events_with_drivers": 19,
+      "correct_escalations": 18,
+      "missed_escalations": 0,
+      "false_alarms": 3,
+      "expected_urgent": 18,
+      "expected_quiet": 7,
+      "judgment_events": 12,
+      "judgment_correct": 9,
+      "seconds_per_brief": 0.00748,
+      "model_calls_per_brief": 1.0,
+      "cost_per_brief": 0.0,
+      "model": [
+        "offline-extractive"
+      ]
+    },
+    "multi": {
+      "briefs": 25,
+      "claims_total": 132,
+      "claims_supported": 132,
+      "supported_share": 1.0,
+      "claims_per_brief": 5.28,
+      "number_errors_per_brief": 0.0,
+      "briefs_with_number_errors": 0,
+      "drivers_expected": 23,
+      "drivers_found": 16,
+      "drivers_share": 0.6956521739130435,
+      "events_fully_explained": 12,
+      "events_with_drivers": 19,
+      "correct_escalations": 18,
+      "missed_escalations": 0,
+      "false_alarms": 1,
+      "expected_urgent": 18,
+      "expected_quiet": 7,
+      "judgment_events": 12,
+      "judgment_correct": 11,
+      "seconds_per_brief": 0.03548,
+      "model_calls_per_brief": 2.0,
+      "cost_per_brief": 0.0,
+      "model": [
+        "offline-extractive"
+      ]
+    },
+    "baseline_k16": {
+      "briefs": 25,
+      "claims_total": 92,
+      "claims_supported": 92,
+      "supported_share": 1.0,
+      "claims_per_brief": 3.68,
+      "number_errors_per_brief": 0.0,
+      "briefs_with_number_errors": 0,
+      "drivers_expected": 23,
+      "drivers_found": 10,
+      "drivers_share": 0.43478260869565216,
+      "events_fully_explained": 9,
+      "events_with_drivers": 19,
+      "correct_escalations": 18,
+      "missed_escalations": 0,
+      "false_alarms": 1,
+      "expected_urgent": 18,
+      "expected_quiet": 7,
+      "judgment_events": 12,
+      "judgment_correct": 11,
+      "seconds_per_brief": 0.00932,
+      "model_calls_per_brief": 1.0,
+      "cost_per_brief": 0.0,
+      "model": [
+        "offline-extractive"
+      ]
+    }
+  }
+}
