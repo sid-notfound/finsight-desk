@@ -1,0 +1,55 @@
+# 10 NSE-listed companies. Tickers are Yahoo Finance symbols.
+# sector_index is the Yahoo symbol of the closest NSE sectoral index.
+index: "^NSEI"
+index_name: "Nifty 50"
+companies:
+  - ticker: INFY.NS
+    name: Infosys
+    sector: IT services
+    sector_index: "^CNXIT"
+    sector_index_name: Nifty IT
+  - ticker: WIPRO.NS
+    name: Wipro
+    sector: IT services
+    sector_index: "^CNXIT"
+    sector_index_name: Nifty IT
+  - ticker: HDFCBANK.NS
+    name: HDFC Bank
+    sector: Banking
+    sector_index: "^NSEBANK"
+    sector_index_name: Nifty Bank
+  - ticker: ICICIBANK.NS
+    name: ICICI Bank
+    sector: Banking
+    sector_index: "^NSEBANK"
+    sector_index_name: Nifty Bank
+  - ticker: KOTAKBANK.NS
+    name: Kotak Mahindra Bank
+    sector: Banking
+    sector_index: "^NSEBANK"
+    sector_index_name: Nifty Bank
+  - ticker: BAJFINANCE.NS
+    name: Bajaj Finance
+    sector: Financial services (NBFC)
+    sector_index: "NIFTY_FIN_SERVICE.NS"
+    sector_index_name: Nifty Financial Services
+  - ticker: IIFL.NS
+    name: IIFL Finance
+    sector: Financial services (NBFC)
+    sector_index: "NIFTY_FIN_SERVICE.NS"
+    sector_index_name: Nifty Financial Services
+  - ticker: PAYTM.NS
+    name: One 97 Communications (Paytm)
+    sector: Fintech
+    sector_index: "NIFTY_FIN_SERVICE.NS"
+    sector_index_name: Nifty Financial Services
+  - ticker: DRREDDY.NS
+    name: Dr. Reddy's Laboratories
+    sector: Pharmaceuticals
+    sector_index: "^CNXPHARMA"
+    sector_index_name: Nifty Pharma
+  - ticker: ADANIENT.NS
+    name: Adani Enterprises
+    sector: Diversified / infrastructure
+    sector_index: "^CNXINFRA"
+    sector_index_name: Nifty Infrastructure

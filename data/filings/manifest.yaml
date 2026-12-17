@@ -1,0 +1,163 @@
+# Hand-picked public source documents for the 10-company watchlist.
+#
+# Each entry was chosen by hand and is fetched from its official public URL by
+# scripts/fetch_filings.py (no crawling). `published` is the date the content
+# became public; retrieval never returns a document published after the event
+# being investigated.
+#
+# Sources:
+#   - SEC EDGAR Form 6-K exhibits: Indian issuers with US listings file their
+#     exchange releases with the SEC. EDGAR permits automated access under its
+#     fair-access policy (declared User-Agent, <10 requests/second).
+#   - Reserve Bank of India press releases (rbi.org.in).
+#   - SEC newsroom press release, Hindenburg Research report (summary section only).
+#
+# NSE/BSE and some company sites block scripted downloads; their PDFs can be
+# added by hand to data/filings/ with a matching manifest entry (file: x.pdf).
+documents:
+  - doc_id: INFY-Q4FY23-PR
+    ticker: INFY.NS
+    title: Infosys Q4 FY23 results press release (IFRS, USD)
+    source: SEC EDGAR Form 6-K, Exhibit 99.2
+    url: https://www.sec.gov/Archives/edgar/data/1067491/000106749123000025/exv99w02.htm
+    published: 2023-04-13
+    extractor: edgar
+    file: INFY-Q4FY23-PR.txt
+
+  - doc_id: INFY-Q1FY24-PR
+    ticker: INFY.NS
+    title: Infosys Q1 FY24 results press release (IFRS, USD)
+    source: SEC EDGAR Form 6-K, Exhibit 99.2
+    url: https://www.sec.gov/Archives/edgar/data/1067491/000106749123000047/exv99w02.htm
+    published: 2023-07-20
+    extractor: edgar
+    file: INFY-Q1FY24-PR.txt
+
+  - doc_id: INFY-Q3FY24-PR
+    ticker: INFY.NS
+    title: Infosys Q3 FY24 results press release (IFRS, USD)
+    source: SEC EDGAR Form 6-K, Exhibit 99.2
+    url: https://www.sec.gov/Archives/edgar/data/1067491/000106749124000002/exv99w02.htm
+    published: 2024-01-11
+    extractor: edgar
+    file: INFY-Q3FY24-PR.txt
+
+  - doc_id: INFY-Q3FY25-PR
+    ticker: INFY.NS
+    title: Infosys Q3 FY25 results press release (IFRS, USD)
+    source: SEC EDGAR Form 6-K, Exhibit 99.2
+    url: https://www.sec.gov/Archives/edgar/data/1067491/000106749125000002/exv99w02.htm
+    published: 2025-01-16
+    extractor: edgar
+    file: INFY-Q3FY25-PR.txt
+
+  - doc_id: HDFCBANK-Q3FY24-RESULTS
+    ticker: HDFCBANK.NS
+    title: HDFC Bank Q3 FY24 unaudited financial results and press release
+    source: SEC EDGAR Form 6-K, Exhibit 99
+    url: https://www.sec.gov/Archives/edgar/data/1144967/000119312524008877/d870756dex99.htm
+    published: 2024-01-16
+    note: Released to Indian exchanges on 2024-01-16; filed on EDGAR on 2024-01-17.
+    extractor: edgar
+    file: HDFCBANK-Q3FY24-RESULTS.txt
+
+  - doc_id: HDFCBANK-Q4FY24-RESULTS
+    ticker: HDFCBANK.NS
+    title: HDFC Bank Q4 FY24 board meeting outcome, audited results and press release
+    source: SEC EDGAR Form 6-K, Exhibit 99
+    url: https://www.sec.gov/Archives/edgar/data/1144967/000119312524103789/d814923dex99.htm
+    published: 2024-04-20
+    note: Board meeting and exchange release on 2024-04-20 (Saturday); filed on EDGAR on 2024-04-22.
+    extractor: edgar
+    file: HDFCBANK-Q4FY24-RESULTS.txt
+
+  - doc_id: WIPRO-AGM-2024-07-18
+    ticker: WIPRO.NS
+    title: Wipro 78th Annual General Meeting scrutinizer's report
+    source: SEC EDGAR Form 6-K, Exhibit 99.1
+    url: https://www.sec.gov/Archives/edgar/data/1123799/000119312524182212/d863525dex991.htm
+    published: 2024-07-18
+    note: Kept as a realistic distractor - the only Wipro filing on EDGAR before the 2024-07-22 move is unrelated to results.
+    extractor: edgar
+    file: WIPRO-AGM-2024-07-18.txt
+
+  - doc_id: DRREDDY-Q4FY23-PR
+    ticker: DRREDDY.NS
+    title: Dr. Reddy's Q4 and FY23 financial results press release
+    source: SEC EDGAR Form 6-K, Exhibit 99.2
+    url: https://www.sec.gov/Archives/edgar/data/1135951/000157587223000696/drr0476_ex99-2.htm
+    published: 2023-05-10
+    extractor: edgar
+    file: DRREDDY-Q4FY23-PR.txt
+
+  - doc_id: DRREDDY-Q3FY24-PR
+    ticker: DRREDDY.NS
+    title: Dr. Reddy's Q3 and 9M FY24 financial results press release
+    source: SEC EDGAR Form 6-K, Exhibit 99.1
+    url: https://www.sec.gov/Archives/edgar/data/1135951/000157587224000106/drr0560_ex99-1.htm
+    published: 2024-01-30
+    extractor: edgar
+    file: DRREDDY-Q3FY24-PR.txt
+
+  - doc_id: DRREDDY-Q3FY25-RESULTS
+    ticker: DRREDDY.NS
+    title: Dr. Reddy's Q3 FY25 board outcome, results and press release
+    source: SEC EDGAR Form 6-K, Exhibit 99.1
+    url: https://www.sec.gov/Archives/edgar/data/1135951/000157587225000078/drr0715_ex99-1.htm
+    published: 2025-01-23
+    extractor: edgar
+    file: DRREDDY-Q3FY25-RESULTS.txt
+
+  - doc_id: RBI-BAJFINANCE-2023-11-15
+    ticker: BAJFINANCE.NS
+    title: RBI press release - Action against Bajaj Finance Ltd. under Section 45L(1)(b) of the RBI Act, 1934
+    source: Reserve Bank of India
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=56745
+    published: 2023-11-15
+    extractor: rbi
+    file: RBI-BAJFINANCE-2023-11-15.txt
+
+  - doc_id: RBI-PAYTM-2024-01-31
+    ticker: PAYTM.NS
+    title: RBI press release - Action against Paytm Payments Bank Ltd under Section 35A of the Banking Regulation Act, 1949
+    source: Reserve Bank of India
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57224
+    published: 2024-01-31
+    extractor: rbi
+    file: RBI-PAYTM-2024-01-31.txt
+
+  - doc_id: RBI-IIFL-2024-03-04
+    ticker: IIFL.NS
+    title: RBI press release - Action against IIFL Finance Limited under Section 45L(1)(b) of the RBI Act, 1934
+    source: Reserve Bank of India
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57444
+    published: 2024-03-04
+    extractor: rbi
+    file: RBI-IIFL-2024-03-04.txt
+
+  - doc_id: RBI-KOTAK-2024-04-24
+    ticker: KOTAKBANK.NS
+    title: RBI press release - Supervisory action against Kotak Mahindra Bank Limited under Section 35A of the Banking Regulation Act, 1949
+    source: Reserve Bank of India
+    url: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=57769
+    published: 2024-04-24
+    extractor: rbi
+    file: RBI-KOTAK-2024-04-24.txt
+
+  - doc_id: HINDENBURG-ADANI-2023-01-24
+    ticker: ADANIENT.NS
+    title: Hindenburg Research report on Adani Group (summary and introduction)
+    source: Hindenburg Research
+    url: https://hindenburgresearch.com/adani/
+    published: 2023-01-24
+    extractor: hindenburg
+    file: HINDENBURG-ADANI-2023-01-24.txt
+
+  - doc_id: SEC-ADANI-2024-11-20
+    ticker: ADANIENT.NS
+    title: SEC press release 2024-181 - SEC charges three senior executives in bribery scheme involving Adani Green and Azure Power
+    source: U.S. Securities and Exchange Commission
+    url: https://www.sec.gov/newsroom/press-releases/2024-181
+    published: 2024-11-20
+    extractor: sec_newsroom
+    file: SEC-ADANI-2024-11-20.txt
