@@ -58,6 +58,32 @@ def tool_response(args: dict | str, *, cost: float = 0.0):
     return SimpleNamespace(choices=[SimpleNamespace(message=msg)], usage=usage)
 
 
+class ScriptedLLM:
+    """Plays back queued responses per task; charges the budget like a real model."""
+
+    name = "scripted"
+
+    def __init__(self, script: dict[str, list], supports_review: bool = True):
+        self.script = {k: list(v) for k, v in script.items()}
+        self.supports_review = supports_review
+        self.calls: list[tuple[str, str]] = []
+
+    def structured(self, *, task, system, user, schema, budget, context=None):
+        from finsight.llm import CallMeta, SchemaEscalation
+
+        budget.charge()
+        self.calls.append((task, user))
+        queue = self.script.get(task) or []
+        if not queue:
+            raise AssertionError(f"no scripted response left for {task}")
+        item = queue.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        if item == "INVALID":
+            raise SchemaEscalation("scripted invalid output")
+        return schema.model_validate(item), CallMeta(model="scripted/model:free", calls=1)
+
+
 class FakeOpenAI:
     """Scripted stand-in for openai.OpenAI: each create() pops the next item (response or exception)."""
 
