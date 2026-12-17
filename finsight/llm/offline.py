@@ -28,7 +28,8 @@ SALIENT = [
 ]
 NEGATIVE = ["decline", "declined", "lower", "down", "weak", "cease", "desist", "stop ", "restriction", "deficienc",
             "non-compliance", "concerns", "charged", "bribery", "fraud", "manipulation", "impairment", "downside",
-            "erosion", "pressure", "offset", "failure", "violation", "precarious", "no further"]
+            "erosion", "pressure", "offset", "failure", "violation", "precarious", "no further", "non-adherence",
+            "penalt", "barred", "prohibit"]
 POSITIVE = ["strong", "highest", "record", "robust", "improved", "expansion", "wins", "momentum", "resilient",
             "broad-based", "up:"]
 RISK_WORDS = ["risk", "concern", "deficienc", "non-compliance", "uncertain", "restriction", "pressure", "downside",
@@ -36,7 +37,8 @@ RISK_WORDS = ["risk", "concern", "deficienc", "non-compliance", "uncertain", "re
 BOILERPLATE = re.compile(r"(e-?mail|tel\s*:|fax|cin\s*:|www\.|safe harbor|forward-looking|dial-in|scrip code|"
                          r"dear sir|investor relations|media relations|@|risks that could affect|is being conducted by|"
                          r"will be led by|under the supervision|vice president|head of [a-z ]+, [a-z]|"
-                         r"convenience translation|all amounts in)", re.I)
+                         r"convenience translation|all amounts in|pursuant to regulation \d+|scrutini[sz]er|"
+                         r"e-voting|voting results)", re.I)
 _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z“\"(])")
 _STOP = set("a an and are as at be by for from has have in is it its of on or that the this to was were will with".split())
 

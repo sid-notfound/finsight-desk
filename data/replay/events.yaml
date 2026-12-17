@@ -1,0 +1,14 @@
+# Historical events replayed for the demo. Prices come from the committed
+# snapshot (data/prices) and filings from the committed corpus, so replays need
+# no network. Notes are context for humans only; agents never see them.
+events:
+  - {ticker: ADANIENT.NS, date: 2023-01-27, note: "Second session after the Hindenburg Research report"}
+  - {ticker: INFY.NS, date: 2023-07-21, note: "Q1 FY24 results; revenue guidance cut"}
+  - {ticker: BAJFINANCE.NS, date: 2023-11-16, note: "RBI stops eCOM and Insta EMI card lending; stock closed higher"}
+  - {ticker: HDFCBANK.NS, date: 2024-01-17, note: "Q3 FY24 results after the HDFC merger"}
+  - {ticker: PAYTM.NS, date: 2024-02-01, note: "RBI action against Paytm Payments Bank"}
+  - {ticker: KOTAKBANK.NS, date: 2024-04-25, note: "RBI bars online onboarding and new credit cards"}
+  - {ticker: HDFCBANK.NS, date: 2024-06-04, note: "General election results day; market-wide fall"}
+  - {ticker: WIPRO.NS, date: 2024-07-22, note: "Q1 FY25 results; only an unrelated AGM notice is in the corpus"}
+  - {ticker: ADANIENT.NS, date: 2024-11-21, note: "US SEC charges against Adani Group executives"}
+  - {ticker: INFY.NS, date: 2025-01-17, note: "Q3 FY25 results with raised guidance; stock fell anyway"}

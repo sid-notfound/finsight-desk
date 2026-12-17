@@ -1,0 +1,56 @@
+name: Detect events
+
+# Runs the event detector on weekdays at 11:30 UTC (17:00 IST), after the NSE close at 15:30 IST.
+# New events are investigated by the multi-agent desk and wait in the app's review queue.
+# Needs repository secrets DATABASE_URL (Neon) and OPENROUTER_API_KEY; without a key
+# the desk runs in offline extractive mode.
+on:
+  schedule:
+    - cron: "30 11 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Scan from (YYYY-MM-DD, default: 5 days ago)"
+        required: false
+      end:
+        description: "Scan to (YYYY-MM-DD, default: today)"
+        required: false
+      max_runs:
+        description: "Investigations this run (6 model calls each)"
+        required: false
+        default: "8"
+
+concurrency:
+  group: detect-events
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      FINSIGHT_MODELS: ${{ vars.FINSIGHT_MODELS }}
+      FINSIGHT_EMBEDDER: fastembed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          key: fastembed-bge-small-en-v1.5
+      - name: Detect and investigate
+        env:
+          IN_START: ${{ github.event.inputs.start }}
+          IN_END: ${{ github.event.inputs.end }}
+          IN_MAX_RUNS: ${{ github.event.inputs.max_runs || '8' }}
+        run: |
+          args=(--live --require-db --max-runs "$IN_MAX_RUNS")
+          if [ -n "$IN_START" ]; then args+=(--start "$IN_START"); fi
+          if [ -n "$IN_END" ]; then args+=(--end "$IN_END"); fi
+          python scripts/detect_events.py "${args[@]}"

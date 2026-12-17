@@ -6,7 +6,7 @@ from datetime import date
 
 from ..deps import Deps
 from ..schemas import Evidence
-from ..tools.filings import read_page, search
+from ..tools.filings import read_document_page, read_page, search
 from ..trace import StepTimer
 from .common import DeskState
 
@@ -29,6 +29,12 @@ def filings_analyst(state: DeskState, deps: Deps) -> dict:
     followup_ids = list(state.get("followup_ids") or [])
     followups = set(state.get("followups") or [])
     best: Evidence | None = None
+    trigger = ev.get("filing_doc_id")
+    if trigger and not state.get("queries_done"):
+        page = read_document_page(deps.store, trigger, 1, day)
+        if page is not None:
+            st.tools.append("document_reader")
+            found[page.source_id] = page.model_dump(mode="json")
     for q in queries:
         for hit in search(deps.store, deps.embedder, ev["ticker"], q, day, k=PER_QUERY):
             prev = found.get(hit.source_id)

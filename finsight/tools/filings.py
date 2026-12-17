@@ -243,3 +243,18 @@ def read_page(store: Store, source_id: str) -> str:
     """Document reader: return the full page that a chunk came from."""
     _, doc_id, page, _ = source_id.split(":")
     return store.page_text(doc_id, int(page.lstrip("p")))
+
+
+def read_document_page(store: Store, doc_id: str, page: int = 1, as_of: date | None = None) -> Evidence | None:
+    """Document reader for a known document, e.g. the filing that triggered an event."""
+    doc = store.get_document(doc_id)
+    if doc is None or (as_of and date.fromisoformat(str(doc["published"])[:10]) > as_of):
+        return None
+    text = store.page_text(doc_id, page)
+    if not text:
+        return None
+    return Evidence(
+        source_id=f"FIL:{doc_id}:p{page}:page", kind="filing", title=f"{doc['title']}, full page {page}",
+        text=text[:4000], url=doc.get("url"), page=page, published=date.fromisoformat(str(doc["published"])[:10]),
+        score=1.0, flags=injection_flags(text),
+    )

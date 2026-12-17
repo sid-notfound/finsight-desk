@@ -57,6 +57,7 @@ def test_full_review_flow(app):
     at.radio(key="page").set_value("Review queue").run()
     assert not at.exception
     assert any("Nothing waiting" in s.value for s in at.success)
+    assert any(e.label.startswith("Saved replays") for e in at.expander)
 
 
 def test_follow_up_and_reject(app):

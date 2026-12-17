@@ -28,6 +28,7 @@ from finsight.config import get_settings, load_watchlist  # noqa: E402
 from finsight.deps import build_deps  # noqa: E402
 from finsight.embeddings import get_embedder  # noqa: E402
 from finsight.graph import build_graph  # noqa: E402
+from finsight.replay import load_replay_events  # noqa: E402
 from finsight.runner import is_awaiting_review, resume_run, retry_run, start_run  # noqa: E402
 from finsight.schemas import Brief, Event, Review  # noqa: E402
 from finsight.store import open_store  # noqa: E402
@@ -61,6 +62,18 @@ def session_graph():
 def open_run(run_id: str, page: str = "Brief") -> None:
     ss.run_id = run_id
     ss.goto = page
+
+
+def run_event(event: Event, baseline: bool = False) -> None:
+    deps, graph = session_graph()
+    try:
+        with st.spinner("Agents at work..."):
+            run_id = run_baseline(deps, event).run_id if baseline else start_run(deps, event, graph=graph)["run_id"]
+    except ValueError as err:
+        st.error(f"No trading data for that date: {err}")
+        return
+    open_run(run_id)
+    st.rerun()
 
 
 def run_label(r: dict) -> str:
@@ -113,20 +126,16 @@ def watchlist_page() -> None:
         system = c3.radio("System", ["Multi-agent", "Single-agent baseline"])
         go = st.form_submit_button("Run analysis", type="primary")
     if go:
-        deps, graph = session_graph()
         event = Event(event_id=Event.make_id(company.ticker, day, "price_move"), ticker=company.ticker, date=day, kind="price_move")
-        try:
-            with st.spinner("Agents at work..."):
-                if system == "Multi-agent":
-                    out = start_run(deps, event, graph=graph)
-                    run_id = out["run_id"]
-                else:
-                    run_id = run_baseline(deps, event).run_id
-        except ValueError as err:
-            st.error(f"No trading data for that date: {err}")
-        else:
-            open_run(run_id)
-            st.rerun()
+        run_event(event, baseline=system != "Multi-agent")
+
+    st.subheader("Replay a historical event")
+    st.caption("Reruns a saved event from the committed price and filing snapshots: no live data needed.")
+    with st.form("replay"):
+        events = load_replay_events()
+        pick = st.selectbox("Event", events, format_func=lambda e: f"{e.ticker} {e.date} · {e.note}")
+        if st.form_submit_button("Replay with the multi-agent desk"):
+            run_event(pick)
 
     st.subheader("Recent events")
     events = store.list_events(limit=50)
@@ -247,7 +256,13 @@ def brief_page() -> None:
     review = bundle.get("review")
     if review and review.get("action") in ("edit", "reject") and review.get("reason"):
         st.info(f"Analyst note: {review['reason']}")
-    if run["mode"] == "multi" and run["status"] == "awaiting_review":
+    if run["status"] == "replay":
+        st.info("Saved replay of a historical event. Rerun it to review it yourself "
+                "(offline, or with your own OpenRouter key from the sidebar).")
+        if st.button("Rerun this event"):
+            run_event(Event.model_validate(store.get_event(run["event_id"]) or {
+                "event_id": run["event_id"], "ticker": run["ticker"], "date": run["day"], "kind": "price_move"}))
+    elif run["mode"] == "multi" and run["status"] == "awaiting_review":
         review_actions(run, brief)
     elif run["mode"] == "baseline":
         st.caption("Single-agent baseline runs are kept for comparison and are not reviewed.")
